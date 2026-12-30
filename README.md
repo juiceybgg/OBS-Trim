@@ -15,9 +15,10 @@ Lossless (`-map 0 -c copy`) cuts can only start cleanly around keyframes, so the
 
 ## Install (from release zip)
 
-1. Close OBS completely.
-2. Copy `obs-trim` folder to `C:\ProgramData\obs-studio\plugins\` so you get `...\plugins\obs-trim\bin\64bit\obs-trim.dll`.
-3. Start OBS. Use `Tools -> OBS-Trim: Open Last Recording` to reopen manually.
+1. Download `obs-trim-<version>-windows-x64.zip` from [GitHub Releases](https://github.com/juiceybgg/OBS-Trim/releases) and extract it. If the ZIP is unavailable, follow the Windows build instructions below and use the resulting `obs-trim` folder.
+2. Close OBS completely.
+3. Copy the `obs-trim` folder to `C:\ProgramData\obs-studio\plugins\` so you get `...\plugins\obs-trim\bin\64bit\obs-trim.dll`.
+4. Start OBS. Use `Tools -> OBS-Trim: Open Last Recording` to reopen manually.
 
 ## Use
 
@@ -38,6 +39,12 @@ cmake --install build_x64 --prefix release/RelWithDebInfo --config RelWithDebInf
 ```
 
 Output: `release/RelWithDebInfo/obs-trim/bin/64bit/obs-trim.dll` + `data/locale/en-US.ini`.
+
+## Publish a Windows release (maintainers)
+
+1. Confirm that the version in `buildspec.json` matches the release you want to publish. Create and push a matching tag on the release commit, such as `0.2.0` for version `0.2.0`. Use the version without a `v` prefix.
+2. Wait for the [Push workflow](https://github.com/juiceybgg/OBS-Trim/actions/workflows/push.yaml) to build the Windows x64 ZIP and create a draft release.
+3. Review the draft in [GitHub Releases](https://github.com/juiceybgg/OBS-Trim/releases), confirm that the `obs-trim-<version>-windows-x64.zip` asset is attached, and publish the release.
 
 ## Notes
 
